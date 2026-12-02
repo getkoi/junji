@@ -40,6 +40,10 @@ Check the package:
 python3 scripts/check_package.py
 ```
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
+
 ## License
 
 [MIT](LICENSE)
