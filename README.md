@@ -48,7 +48,13 @@ With the compiled binary on your path, run `junji-tools check-package` from the 
 
 ## Releases
 
-Pushing a version tag such as `v0.16.0` runs the release workflow. Match the Rust crate, skill metadata, and all three plugin manifests to that version before tagging. The workflow publishes the complete skill archive and the tested native binaries together. Download the archive for your host from [Junji releases](https://github.com/getkoi/junji/releases) and place `junji-tools` on your path. For a local dry run use `scripts/package-release.sh v0.16.0 /tmp/junji-release`.
+Releases come from [release-please](https://github.com/googleapis/release-please). It reads conventional commits on `main` (`feat:`, `fix:`, `docs:`, ...) and keeps a `chore: release X.Y.Z` pull request open. That PR bumps the `junji-tools` crate (and its `Cargo.lock` entry), the skill's `metadata.version`, all three plugin manifests, and `CHANGELOG.md`. The first release is forced to `1.0.0`. Once it ships, delete `"release-as"` from `release-please-config.json`.
+
+Merging the release PR tags `vX.Y.Z` and creates the GitHub Release. The Release Please workflow then dispatches `release.yml` on that tag, because a tag created with `GITHUB_TOKEN` does not start other workflows. `release.yml` tests on every platform, then attaches the complete skill archive and each native `junji-tools` binary to the release. A hand-pushed `v*` tag still works and creates the release itself. To rebuild assets for an existing tag, run **Release Junji** from that tag with the same `tag` input.
+
+Download the archive for your host from [Junji releases](https://github.com/getkoi/junji/releases) and put `junji-tools` on your path. For a local dry run, use `scripts/package-release.sh v1.0.0 /tmp/junji-release` (the versions must already match).
+
+Repository settings: allow GitHub Actions to create pull requests (Settings → Actions → General). Optionally add a `RELEASE_PLEASE_TOKEN` secret, a fine-grained PAT with contents and pull-request write access, so CI runs on the release PR.
 
 ## License
 
