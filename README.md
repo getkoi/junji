@@ -56,6 +56,10 @@ Download the archive for your host from [Junji releases](https://github.com/getk
 
 Repository settings: allow GitHub Actions to create pull requests (Settings → Actions → General). Optionally add a `RELEASE_PLEASE_TOKEN` secret, a fine-grained PAT with contents and pull-request write access, so CI runs on the release PR.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
+
 ## License
 
 [MIT](LICENSE)
