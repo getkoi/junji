@@ -4,7 +4,7 @@ Thanks for helping. This repository holds the Junji method skill: `skills/junji/
 manifests. The Yokai runtime lives in [getkoi/koi](https://github.com/getkoi/koi) and the guides in
 [getkoi/site](https://github.com/getkoi/site).
 
-- Check the package before pushing: `python3 scripts/check_package.py` (CI runs the same check).
+- Check the package before pushing: `cargo run --locked --manifest-path scripts/Cargo.toml -- check-package` (CI runs the same check).
 - Use [Conventional Commits](https://www.conventionalcommits.org/) (`feat(junji): ...`,
   `fix: ...`, `docs: ...`); the changelog and version are generated from them.
 - Record method packaging decisions as ADRs in `skills/junji/docs/adr/`.
